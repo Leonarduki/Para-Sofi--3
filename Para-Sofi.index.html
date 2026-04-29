@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta Secreta 💌</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    font-family: 'Georgia', serif;
+}
+
+/* 🔐 Pantalla de contraseña */
+#login {
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-top: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff6b81;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* 💌 Sobre */
+.sobre {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ff6b81;
+    display: none;
+    cursor: pointer;
+}
+
+.tapa {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff8fa3;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transform-origin: top;
+    transition: 1s;
+}
+
+.abierto .tapa {
+    transform: rotateX(180deg);
+}
+
+/* 📄 Carta */
+.carta {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    width: 280px;
+    height: 180px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    transform: translateY(100%);
+    transition: 1s;
+    opacity: 0;
+}
+
+.abierto .carta {
+    transform: translateY(-20px);
+    opacity: 1;
+}
+
+/* ❤️ */
+.corazon {
+    text-align: center;
+    font-size: 25px;
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN -->
+<div id="login">
+    <h2>Ingresa la contraseña 💌</h2>
+    <input type="password" id="pass" placeholder="Contraseña">
+    <br>
+    <button onclick="verificar()">Entrar</button>
+</div>
+
+<!-- 💌 SOBRE -->
+<div class="sobre" id="sobre" onclick="abrirCarta()">
+    <div class="tapa"></div>
+
+    <div class="carta">
+        <h3>Para ti 💖</h3>
+        <p>
+            me alegro que los hayas podido descifrar 😊
+        </p>
+        <p>
+            Solo quería decirte que durante este tiempo en el nos hemos estado conociendo de verdad me pareces persona super linda, me alegro mucho de haberte conocido, me haces super feliz.
+             💕
+        </p>
+
+        <div class="corazon">❤️</div>
+    </div>
+</div>
+
+<script>
+function verificar() {
+    const password = document.getElementById("pass").value;
+
+    if (password === "3008") { // 🔑 CAMBIA ESTO
+        document.getElementById("login").style.display = "none";
+        document.getElementById("sobre").style.display = "block";
+    } else {
+        alert("Contraseña incorrecta ");
+    }
+}
+
+function abrirCarta() {
+    document.getElementById("sobre").classList.toggle("abierto");
+}
+</script>
+
+</body>
+</html>
